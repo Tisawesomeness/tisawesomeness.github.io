@@ -37,10 +37,12 @@ module Jekyll
   end
 
   Jekyll::Hooks.register [:pages, :documents], :pre_render do |page|
+    next if page.path == "assets/data/search.json"
     page.content = ProtectMermaidMath.protect_mermaid_math(page.content)
   end
 
   Jekyll::Hooks.register [:pages, :documents], :post_render do |page|
+    next if page.path == "assets/data/search.json"
     page.output = ProtectMermaidMath.restore_mermaid_math(page.output)
   end
 end
